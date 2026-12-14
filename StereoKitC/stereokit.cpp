@@ -27,6 +27,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <time.h>
 #include <sk_renderer.h>
 #include <sk_app.h>
 
@@ -144,7 +145,7 @@ bool32_t sk_init(sk_settings_t settings) {
 
 	stm_setup();
 	local.timev_raw = stm_now();
-	rand_set_seed((uint32_t)stm_now());
+	rand_set_seed((uint32_t)time(nullptr));
 
 	local.initialized = stereokit_systems_register();
 	if (!local.initialized) {
