@@ -246,6 +246,9 @@ jobs:
       env:
         NDK: ${{ steps.setup-ndk.outputs.ndk-path }}
 
+    - name: Add ARM64 security updates
+      # gha-ubuntu-cross omits -security, so Multi-Arch:same libs skew from amd64
+      run: echo "deb [arch=arm64] http://ports.ubuntu.com/ $(lsb_release -cs)-security main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/arm64-security.list
     - name: Install Cross-Compile Support for ARM64
       uses: cyberjunk/gha-ubuntu-cross@v5
       with:
